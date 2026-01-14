@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butchers On The Green & Village Butchers</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Base Styles ===== */
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #fefefe;
+    color: #222;
+    scroll-behavior: smooth;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== Header ===== */
+  header {
+    position: sticky;
+    top: 0;
+    background: #cce5ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.8rem; margin:0; font-weight:500; }
+  .menu-button {
+    font-size:1.2rem; background:#007bff; color:#fff; padding:8px 15px;
+    border:none; border-radius:5px; cursor:pointer;
+  }
+
+  nav {
+    display:none;
+    flex-direction: column;
+    position:absolute;
+    top:60px; right:20px;
+    background:#cce5ff;
+    border-radius:8px;
+    box-shadow:0 3px 6px rgba(0,0,0,0.2);
+  }
+  nav a { padding:12px 20px; border-bottom:1px solid rgba(0,0,0,0.05); font-weight:500; }
+  nav a:last-child { border-bottom:none; }
+  nav.show { display:flex; }
+
+  /* ===== Sections ===== */
+  section { padding:50px 20px; max-width:1200px; margin:0 auto; }
+
+  h2 { font-size:2rem; margin-bottom:20px; }
+
+  /* ===== Tabs / Butcher sections ===== */
+  .tab-buttons {
+    display:flex; gap:10px; margin-bottom:20px;
+  }
+  .tab-buttons button {
+    flex:1;
+    padding:10px;
+    font-weight:500;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+    background:#007bff;
+    color:#fff;
+    transition:0.2s;
+  }
+  .tab-buttons button.active { background:#0056b3; }
+
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  /* ===== Carousel ===== */
+  .carousel {
+    display:flex;
+    overflow-x:auto;
+    gap:10px;
+    scroll-snap-type: x mandatory;
+  }
+  .carousel img {
+    width:300px;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    scroll-snap-align:start;
+    transition: transform 0.3s;
+  }
+  .carousel img:hover { transform: scale(1.05); }
+
+  /* ===== About button ===== */
+  .about-btn {
+    display:inline-block;
+    background:#b30000;
+    color:#fff;
+    padding:10px 18px;
+    margin:10px 0;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:500;
+  }
+
+  /* ===== Contact Info ===== */
+  .contact-info { margin-top:20px; font-size:1rem; }
+  .contact-info p { margin:5px 0; }
+
+  /* ===== Responsive ===== */
+  @media(max-width:768px) {
+    .carousel img { width:250px; height:150px; }
+    .tab-buttons { flex-direction:column; }
+    .tab-buttons button { width:100%; }
+    header h1 { font-size:1.5rem; }
+    .menu-button { padding:6px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Butchers On The Green & Village Butchers</h1>
+  <button class="menu-button" onclick="toggleMenu()">Menu</button>
+  <nav id="menu">
+    <a href="#green">Butchers On The Green</a>
+    <a href="#village">Village Butchers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== Tabs ===== -->
+<div class="tab-buttons">
+  <button class="active" onclick="showTab('green')">Butchers On The Green</button>
+  <button onclick="showTab('village')">Village Butchers</button>
+</div>
+
+<!-- ===== Butchers On The Green ===== -->
+<section id="green" class="tab-content active">
+  <h2>Butchers On The Green</h2>
+  <p><strong>Opening Times:</strong> Tue-Fri: 7:30-16:00, Sat: 7:30-15:00, Closed Sun & Mon</p>
+  <p><strong>Address:</strong> 3 Church Hill, Milford-On-Sea, SO41 0QH</p>
+  <p><strong>Email:</strong> <a href="mailto:enquiries@butchersonthegreen.com">enquiries@butchersonthegreen.com</a></p>
+
+  <div class="carousel">
+    <img src="https://i.postimg.cc/MTpvZKGc/IMG_4292.jpg" alt="Meat Display">
+    <img src="https://i.postimg.cc/pdZmtnPQ/IMG_3188.jpg" alt="Shop Display">
+    <img src="https://i.postimg.cc/xT8jX4nn/IMG-4796.jpg" alt="Meat 1">
+  </div>
+</section>
+
+<!-- ===== Village Butchers ===== -->
+<section id="village" class="tab-content">
+  <h2>Village Butchers</h2>
+  <p><strong>Opening Times:</strong> Mon-Fri: 7:30-17:00, Sat: 7:30-16:00, Closed Sunday</p>
+  <p><strong>Address:</strong> 74 Brookley Road, Brockenhurst, SO42 7RA</p>
+  <p><strong>Phone:</strong> 01590 624266</p>
+
+  <div class="carousel">
+    <img src="https://i.postimg.cc/MTpvZKGc/IMG_4292.jpg" alt="Meat Display 1">
+    <img src="https://i.postimg.cc/pdZmtnPQ/IMG_3188.jpg" alt="Shop Display 1">
+  </div>
+
+  <button class="about-btn" onclick="scrollToAboutVillage()">About Village Butchers</button>
+</section>
+
+<!-- ===== About Village Butchers ===== -->
+<section id="about-village">
+  <h2>About Village Butchers</h2>
+  <p>Village Butchers has a strong reputation for quality and friendliness. Alex Farr, who took over in 2025, combines traditional butchery techniques with innovative service. Customers enjoy professional advice, expert meats, and a welcoming atmosphere.</p>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-info">
+    <h3>Butchers On The Green</h3>
+    <p>3 Church Hill, Milford-On-Sea, SO41 0QH</p>
+    <p>Email: <a href="mailto:enquiries@butchersonthegreen.com">enquiries@butchersonthegreen.com</a></p>
+
+    <h3>Village Butchers</h3>
+    <p>74 Brookley Road, Brockenhurst, SO42 7RA</p>
+    <p>Phone: 01590 624266</p>
+  </div>
+</section>
+
+<script>
+  /* ===== Menu Toggle ===== */
+  function toggleMenu() {
+    document.getElementById('menu').classList.toggle('show');
+  }
+
+  /* ===== Tabs ===== */
+  function showTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+
+    document.querySelectorAll('.tab-buttons button').forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+
+  /* ===== Smooth scroll to About Village ===== */
+  function scrollToAboutVillage() {
+    document.getElementById('about-village').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ===== Auto-scroll carousel ===== */
+  const carousels = document.querySelectorAll('.carousel');
+  carousels.forEach(carousel => {
+    let scrollAmount = 0;
+    const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    setInterval(() => {
+      scrollAmount += 2;
+      if(scrollAmount >= maxScroll) scrollAmount = 0;
+      carousel.scrollLeft = scrollAmount;
+    }, 30);
+  });
+</script>
+
+</body>
+</html>
